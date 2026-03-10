@@ -1,66 +1,94 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ServiceCard from "@/components/ServiceCard";
+import ContactForm from "@/components/ContactForm";
+import { SERVICES } from "@/constants/services";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main style={{ backgroundColor: '#F5F5DC' }}>
+      <Navbar />
+
+      {/* Hero Image */}
+      <section 
+        className="relative w-full d-flex align-items-center justify-content-center text-white text-center shadow"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("/hero-jardim.jpg")', 
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          minHeight: '70vh',
+          marginTop: '-1px' 
+        }}
+      >
+        <div className="container px-4">
+          <h2 className="display-4 fw-black mb-3 shadow-lg" style={{ lineHeight: '1.2' }}>
+            Transformando espaços em verdadeiras obras-primas
+          </h2>
+          <p className="lead fw-normal mb-0 opacity-90 fs-5">
+            A beleza natural do paisagismo preservado para o seu bem-estar.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+      </section>
+
+      {/* Hero Section */}
+      <section className="py-5 text-center container"> 
+        <div className="row py-lg-5 justify-content-center">
+          <div className="col-lg-8 col-md-10">
+            <span className="text-success fw-bold text-uppercase ls-wide small d-block mb-3">
+              Especialistas em Paisagismo
+            </span>
+            <h1 className="display-3 fw-black text-success mb-4" style={{ lineHeight: '1.1' }}>
+              Cuidamos do seu jardim <br />
+              <span className="text-dark opacity-75">como se fosse nosso.</span>
+            </h1>
+            <p className="lead text-secondary mb-5">
+              Unimos técnica e paixão para transformar espaços externos em verdadeiros refúgios naturais.
+            </p>
+            <a 
+              href="#contato" 
+              className="btn btn-success btn-lg px-5 py-3 fw-bold rounded-pill shadow text-decoration-none"
+            >
+              Solicitar Orçamento Grátis
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="servicos" className="py-5 bg-white bg-opacity-25">
+        <div className="container py-5">
+          <div className="text-center mb-5">
+            <h2 className="display-6 fw-bold text-success">Nossos Serviços</h2>
+            <div className="bg-success mx-auto mt-3" style={{ width: '60px', height: '4px' }}></div>
+          </div>
+          
+          <div className="row mt-5">
+            {SERVICES.map((item) => (
+              <ServiceCard key={item.id} service={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Final */}
+      <section className="bg-success text-white py-5 text-center">
+        <div className="container py-4">
+          <h2 className="fw-bold mb-3">Pronto para transformar seu jardim?</h2>
+          <p className="mb-4 opacity-75">Atendimento rápido e orçamento sem compromisso.</p>
+          <a 
+            href={`https://wa.me/5541995338665?text=${encodeURIComponent("Olá! Gostaria de solicitar um orçamento para o meu jardim.")}`}
             target="_blank"
             rel="noopener noreferrer"
+            className="btn btn-warning btn-lg px-5 fw-bold text-dark shadow-sm text-decoration-none"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            <i className="bi bi-whatsapp me-2"></i>Falar no WhatsApp
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <ContactForm />
+
+      <Footer />
+    </main>
   );
 }
